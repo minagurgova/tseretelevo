@@ -1660,9 +1660,7 @@ body:has([data-village-page]:not([hidden])) {
     background: linear-gradient(180deg, #21191110 23%, #21191125 40%, #211911b5 70%, #211911f2 100%);
   }
   .village-mobile-copy { display: block; }
-  .village-hero-location { margin: 0 0 .25rem; color: #f5d6a9; font-size: .82rem; font-weight: 700; }
-  .village-hero h1 { margin-bottom: .35rem; font-size: clamp(2.42rem, 11vw, 3.45rem); }
-  .village-hero-dek { margin: 0 0 .75rem; font-size: .88rem; line-height: 1.35; }
+  .village-hero h1 { margin-bottom: .75rem; font-size: clamp(2.42rem, 11vw, 3.45rem); }
   .village-hero-actions {
     display: grid;
     grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
@@ -1734,6 +1732,7 @@ body:has([data-village-page]:not([hidden])) {
   .village-overview :is(.village-places, .village-today) { margin-inline: max(1rem, var(--site-gutter)); }
   .village-places { margin-top: .6rem; padding: 0; border: 0; }
   .village-places > h2 { margin-bottom: .65rem; font-size: 1.55rem; }
+  .place-guide-photo[data-photo="church"] img { object-position: center 58%; }
 }
 
 .photo-button { position: relative; overflow: hidden; }
