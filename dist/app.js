@@ -60,16 +60,6 @@ function hashContext(rawContext) {
   }
 }
 
-function readPreference(storage, key) {
-  try { return window[storage].getItem(key); }
-  catch { return null; }
-}
-
-function writePreference(storage, key, value) {
-  try { window[storage].setItem(key, value); }
-  catch { /* The reader still works with storage disabled. */ }
-}
-
 function markDestination(heading) {
   if (!heading || prefersReducedMotion.matches) return;
   heading.animate(
@@ -254,7 +244,6 @@ function setupNavigation() {
 
   function showPage(page) {
     for (const section of villagePages) section.hidden = section.id !== page;
-    if (!page && historySection.hidden) timeline.revealResume();
     historySection.hidden = Boolean(page);
     activePage = page ?? 'nachalo';
     document.title = page ? themeTitles.get(page) + ' · Церетелево' : historyTitle;
@@ -323,11 +312,13 @@ function setupNavigation() {
     if (!page) {
       if (story) timeline.showStory(story, moveFocus);
       else if (themePage) timeline.showTheme(themePage);
-      else if (previousPosition !== undefined) restorePosition(previousPosition);
-      else if (!timeline.visit(route === '#nachalo' ? context : undefined, moveFocus)) {
+      else if (!timeline.visit(route === '#nachalo' ? context : undefined, moveFocus, previousPosition)) {
         const heading = $('#history-title');
-        if (moveFocus) heading.focus({preventScroll: true});
-        window.scrollTo(0, 0);
+        if (previousPosition !== undefined) restorePosition(previousPosition);
+        else {
+          if (moveFocus) heading.focus({preventScroll: true});
+          window.scrollTo(0, 0);
+        }
       }
       timeline.updateActive();
     } else {
