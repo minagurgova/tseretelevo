@@ -5,12 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Церетелево — история и места</title>
   <meta name="description" content="Историята, хората и местата на Церетелево.">
-  <link rel="stylesheet" href="style.css?v=20270101-holidays-list">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://minagurgova.github.io/tseretelevo/">
+  <meta property="og:title" content="Церетелево — история и места">
+  <meta property="og:description" content="Историята, хората и местата на Церетелево.">
+  <meta property="og:image" content="https://minagurgova.github.io/tseretelevo/assets/kmetstvo.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1062">
+  <meta property="og:image:alt" content="Кметството в Церетелево">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://minagurgova.github.io/tseretelevo/assets/kmetstvo.webp">
+  <meta name="twitter:image:alt" content="Кметството в Церетелево">
+  <link rel="stylesheet" href="style.css?v=20270101-history-timeline">
   <script defer src="content.js?v=20261231-village-fair"></script>
   <script defer src="editorial.js?v=20261228-village-photos"></script>
   <script defer src="book-story.js?v=20261230-village-places"></script>
-  <script defer src="history.js?v=20261230-page-edges"></script>
-  <script defer src="app.js?v=20270101-holidays-list"></script>
+  <script defer src="history.js?v=20270101-history-timeline"></script>
+  <script defer src="app.js?v=20270101-history-timeline"></script>
 </head>
 <body>
   <a class="skip" href="#main">Към съдържанието</a>
@@ -26,51 +38,18 @@
   </header>
   <main id="main" tabindex="-1">
     <div id="home">
-      <section id="nachalo" class="book-cover" data-book-state="closed" aria-label="Книга за Церетелево" hidden>
-        <div class="book-reader">
-          <div class="book-controls" role="group" aria-label="Прелистване на книгата" inert hidden>
-            <button type="button" class="book-step" data-book-step="-1">Назад</button>
-            <div class="book-quick-links">
-              <a class="book-contents" href="#glavi">Съдържание</a>
-            </div>
-            <span class="book-position" role="status"></span>
-            <button type="button" class="book-step" data-book-step="1">Напред</button>
-          </div>
-          <div class="book-stage">
-            <template id="book-introduction">
-              <div class="book-opening">
-                <div class="home-heading">
-                  <h1 id="book-title" tabindex="-1">Церетелево</h1>
-                  <p class="book-subtitle">От Думанлий до 1988 г.</p>
-                </div>
-                <p class="book-opening-lead">Миналото на селото през спомените на неговите жители и запазените архиви.</p>
-                <p>Книгата проследява заселването на Думанлий, първите години на църквата и училището, участието в Априлското въстание и създаването на читалището. По-късните глави разказват как се променят поминъкът и всекидневието след Втората световна война.</p>
-              </div>
-              <figure class="book-frontispiece">
-                <button class="photo-button" type="button" data-photo="village-history-tableau" data-caption="Табло за историята на Церетелево" aria-label="Увеличи снимката · Табло за историята на Церетелево">
-                  <img src="assets/village-history-tableau.webp" width="1162" height="1583" alt="Надпис от таблото за миналото и поминъка на Церетелево" loading="lazy" decoding="async">
-                </button>
-                <figcaption>Табло за историята на Церетелево</figcaption>
-              </figure>
-            </template>
-            <div id="book-page-content" inert></div>
-            <button type="button" class="book-corner book-corner-left" data-book-corner="-1" aria-label="Предишна страница" inert></button>
-            <button type="button" class="book-corner book-corner-right" data-book-corner="1" aria-label="Следваща страница" inert></button>
-            <a class="book-ribbon" href="#glavi" aria-label="Продължете от последната страница" hidden>
-              <span>Продължете от последната страница</span>
-            </a>
-            <div class="book-jacket">
-              <h1 class="book-jacket-face">
-                <button type="button" class="book-jacket-button" aria-controls="book-page-content" aria-expanded="false">
-                  <span class="book-jacket-name">Церетелево</span>
-                  <span class="book-jacket-subtitle">От Думанлий до 1988 г.</span>
-                  <span class="sr-only">Отворете книгата</span>
-                  <span class="book-jacket-corner" aria-hidden="true"></span>
-                </button>
-              </h1>
-              <div class="book-jacket-lining" aria-hidden="true" inert></div>
-            </div>
-          </div>
+      <section id="nachalo" class="history-timeline" aria-labelledby="history-title" hidden>
+        <header class="village-section-intro history-intro">
+          <h1 class="village-page-title" id="history-title" tabindex="-1">Церетелево през годините</h1>
+          <p class="village-section-dek">Историята на селото от Думанлий до 1988 г.</p>
+          <a class="history-resume text-link" hidden>Продължете да четете</a>
+        </header>
+        <div class="history-layout">
+          <nav class="history-index" aria-label="Части от историята">
+            <button type="button" class="history-index-toggle" aria-expanded="false" aria-controls="history-index-list">Към глава <span aria-hidden="true">⌄</span></button>
+            <ol id="history-index-list"></ol>
+          </nav>
+          <ol class="history-events"></ol>
         </div>
       </section>
       <section id="za-seloto" class="section village-overview" data-village-page aria-labelledby="village-overview-title">
@@ -300,14 +279,24 @@
                   <h4>Бабинден</h4>
                   <p>Читалището отбелязва Бабинден с празнична програма.</p>
                 </article>
-                <article class="today-event-compact">
-                  <h4>8 март</h4>
-                  <p>Читалището подготвя празнична програма за Международния ден на жената.</p>
+                <article class="today-event-compact today-event-with-photo">
+                  <div>
+                    <h4>8 март</h4>
+                    <p>Читалището подготвя празнична програма за Международния ден на жената.</p>
+                  </div>
+                  <button class="photo-button today-event-thumbnail" type="button" data-photo="march-8-cookies" data-caption="Украсени сладки за 8 март" aria-label="Увеличи снимката · Украсени сладки за 8 март">
+                    <img src="assets/march-8-cookies.webp" width="768" height="1020" alt="Сладки във формата на осмица с розова украса" loading="lazy" decoding="async">
+                  </button>
                 </article>
-                <article class="today-event-compact">
-                  <h4>Сирни заговезни</h4>
-                  <p>Кукерското шествие е част от празника в Церетелево.</p>
-                  <a class="text-link" href="#tradicii/kukeri">За кукерските игри →</a>
+                <article class="today-event-compact today-event-with-photo">
+                  <div>
+                    <h4>Сирни заговезни</h4>
+                    <p>Кукерското шествие е част от празника в Церетелево.</p>
+                    <a class="text-link" href="#tradicii/kukeri">За кукерските игри →</a>
+                  </div>
+                  <button class="photo-button today-event-thumbnail" type="button" data-photo="kukeri-parade" data-caption="Кукерско шествие в Церетелево" aria-label="Увеличи снимката · Кукерско шествие в Церетелево">
+                    <img src="assets/kukeri-parade.webp" width="1152" height="1536" alt="Кукери по улиците на Церетелево" loading="lazy" decoding="async">
+                  </button>
                 </article>
                 <p class="today-events-note">За Нова година читалището организира празнична програма.</p>
               </div>
@@ -916,6 +905,7 @@
           <h2 id="snimki-i-licenzi" tabindex="-1">Снимки и лицензи</h2>
           <ul>
             <li>Коледен базар в Церетелево · предоставени снимки</li>
+            <li>Украсени сладки за 8 март · предоставена снимка</li>
             <li>Овощни градини край Церетелево · предоставена снимка</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Kmetstwo-Tseretelevo.jpg">Кметството в Церетелево</a> · Edal Anton Lefterov · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · преоразмерена версия във формат WebP</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Church-in-Tsereteli.jpg">Храм „Свети Димитрий“</a> · Edal Anton Lefterov · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · преоразмерена версия във формат WebP</li>
@@ -956,6 +946,18 @@
       <a href="#za-seloto">За селото</a>
     </div>
   </footer>
+  <dialog id="history-detail" aria-labelledby="history-detail-title">
+    <div class="history-detail-panel">
+      <header class="history-detail-header">
+        <div>
+          <p class="history-date" id="history-detail-date"></p>
+          <h2 id="history-detail-title"></h2>
+        </div>
+        <form method="dialog"><button class="history-detail-close" aria-label="Затвори разказа" autofocus>×</button></form>
+      </header>
+      <div class="history-detail-content" tabindex="0" role="region" aria-label="Разказ"></div>
+    </div>
+  </dialog>
   <dialog id="lightbox" aria-labelledby="lightbox-caption">
     <form method="dialog"><button class="close" aria-label="Затвори снимката" autofocus>×</button></form>
     <figure>

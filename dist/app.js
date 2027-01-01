@@ -34,28 +34,22 @@ const themeTitles = new Map([
 ]);
 
 function storyMarkup(part) {
-  return `<section class="book-part" data-book-part="${bookPartHref(part)}">
-    <header class="book-part-heading">
-      <p class="eyebrow">${part.date}</p>
-      <h2 class="book-part-title" id="${bookPartTitleId(part)}" tabindex="-1">${part.title}</h2>
-    </header>
-    <div class="prose">${part.passages.map(({id, title, paragraphs, photo: image, photoLead, quote, diagram}, index) => {
-      const anchor = (suffix = '') => `id="${id}${suffix}" data-story-anchor tabindex="-1"`;
-      const illustration = image ? photo(image[0], image[1], 'chapter-photo') : '';
-      return `<section class="story-passage">
-        ${title ? `<h3 ${anchor()}>${title}</h3>` : ''}
-        ${photoLead ? `<div class="story-photo-context"><p>${photoLead}</p>${illustration}</div>` : ''}
-        ${paragraphs.map((paragraph, i) => {
-          const classes = [];
-          if (!index && !i) classes.push('lead', 'story-opening');
-          return `<p ${anchor(!title && !i ? '' : '-p' + (i + 1))}${classes.length ? ' class="' + classes.join(' ') + '"' : ''}>${paragraph}</p>`;
-        }).join('')}
-        ${quote ? `<blockquote class="story-quote"><p>„${quote[0]}“</p><footer>${quote[1]} · из книгата на Божил Тодоров</footer></blockquote>` : ''}
-        ${photoLead ? '' : illustration}
-        ${diagram === 'square' ? squarePlan() : ''}
-      </section>`;
-    }).join('')}</div>
-  </section>`;
+  return part.passages.map(({id, title, paragraphs, photo: image, photoLead, quote, diagram}, index) => {
+    const anchor = (suffix = '') => `id="${id}${suffix}" data-story-anchor tabindex="-1"`;
+    const illustration = image ? photo(image[0], image[1], 'chapter-photo') : '';
+    return `<section class="story-passage">
+      ${title ? `<h3 ${anchor()}>${title}</h3>` : ''}
+      ${photoLead ? `<div class="story-photo-context"><p>${photoLead}</p>${illustration}</div>` : ''}
+      ${paragraphs.map((paragraph, i) => {
+        const classes = [];
+        if (!index && !i) classes.push('lead', 'story-opening');
+        return `<p ${anchor(!title && !i ? '' : '-p' + (i + 1))}${classes.length ? ' class="' + classes.join(' ') + '"' : ''}>${paragraph}</p>`;
+      }).join('')}
+      ${quote ? `<blockquote class="story-quote"><p>„${quote[0]}“</p><footer>${quote[1]} · из книгата на Божил Тодоров</footer></blockquote>` : ''}
+      ${photoLead ? '' : illustration}
+      ${diagram === 'square' ? squarePlan() : ''}
+    </section>`;
+  }).join('');
 }
 
 function hashContext(rawContext) {
@@ -92,7 +86,7 @@ function setupSectionSwipe(sectionLinks) {
     gesture = undefined;
     const target = event.target;
     if (!mobile.matches || event.touches.length !== 1 || !target.closest('.site-header, #main, body > footer')
-        || target.closest('.book-corner, .book-jacket-button, dialog')) return;
+        || target.closest('dialog, .history-index')) return;
     gesture = {start: event.touches[0], axis: null};
   }, {passive: true});
 
@@ -194,8 +188,9 @@ function setupNavigation() {
   const eventsByKey = new Map(events.map(event => [event.key, event]));
   const sectionLinks = [...document.querySelectorAll('.section-nav a')];
   const villagePages = [...document.querySelectorAll('[data-village-page]')];
-  const historyTitle = document.title;
-  const bookSection = $('#nachalo');
+  const historyTitle = 'Церетелево през годините · Церетелево';
+  const historySection = $('#nachalo');
+  const timeline = setupHistoryTimeline(events);
   const routePositions = new Map();
   const villageTabs = setupVillageTabs();
   const lightbox = $('#lightbox');
@@ -206,25 +201,10 @@ function setupNavigation() {
   let activePage;
   let restoreFrame = 0;
   let linkPress;
-  let chapterBookmark = readPreference('localStorage', 'tseretelevo-reading-place');
-  const bookmarkPath = chapterBookmark?.startsWith('#glavi/') && chapterBookmark.split('/');
-  if (!bookmarkPath || !findStoryLocation(hashContext(bookmarkPath[1]), bookmarkPath[2])) chapterBookmark = null;
-  const saveBookmark = target => {
+  function replaceRoute(target) {
     history.replaceState(history.state, '', target);
     activeHash = location.hash;
-  };
-  const rememberReading = target => {
-    if (chapterBookmark === target) return;
-    chapterBookmark = target;
-    writePreference('localStorage', 'tseretelevo-reading-place', target);
-    book.setBookmark(target);
-  };
-  const book = setupVillageBook(events, (target, keepFocus, lastLeaf) => {
-    if (/^#glav(?:i|a-)/.test(location.hash)) saveBookmark(target);
-    else history.pushState(null, '', target);
-    sync(true, keepFocus, lastLeaf);
-  }, saveBookmark, rememberReading);
-  book.setBookmark(chapterBookmark);
+  }
   history.scrollRestoration = 'manual';
 
   function recordPosition(position = window.scrollY) {
@@ -254,7 +234,7 @@ function setupNavigation() {
     if (fromTab && link.getAttribute('aria-selected') === 'true') return;
     recordPosition(position);
     if (link.hash !== location.hash) history.pushState(null, '', link.hash);
-    sync(true, false, false, false, fromTab);
+    sync(true, false, fromTab);
     if (fromTab) restorePosition(position);
   });
 
@@ -273,11 +253,10 @@ function setupNavigation() {
   }
 
   function showPage(page) {
-    const wasHidden = bookSection.hidden;
     for (const section of villagePages) section.hidden = section.id !== page;
-    bookSection.hidden = Boolean(page);
-    activePage = page;
-    if (wasHidden && !page) book.refresh();
+    if (!page && historySection.hidden) timeline.revealResume();
+    historySection.hidden = Boolean(page);
+    activePage = page ?? 'nachalo';
     document.title = page ? themeTitles.get(page) + ' · Церетелево' : historyTitle;
     for (const link of sectionLinks) {
       if (link.hash === '#' + (page ?? 'nachalo')) link.setAttribute('aria-current', 'location');
@@ -296,8 +275,9 @@ function setupNavigation() {
     '#period-memory': '1988'
   };
 
-  function sync(moveFocus, keepBookFocus = false, lastLeaf = false, restoring = false, fromTab = false) {
+  function sync(moveFocus, restoring = false, fromTab = false) {
     if (lightbox.open) lightbox.close();
+    timeline.close();
     cancelAnimationFrame(restoreFrame);
     restoreFrame = 0;
     activeHash = location.hash;
@@ -308,7 +288,7 @@ function setupNavigation() {
       ? (sectionId === 'snimki-i-licenzi' ? '#snimki-i-licenzi' : '#iztochnici')
       : requestedRoute;
     if (referenceRoute === '#iztochnici' || referenceRoute === '#snimki-i-licenzi') {
-      if (oldSourcesRoute) saveBookmark(referenceRoute);
+      if (oldSourcesRoute) replaceRoute(referenceRoute);
       if (!moveFocus) showPage('za-seloto');
       const heading = document.getElementById(referenceRoute.slice(1));
       heading.closest('details').open = true;
@@ -333,35 +313,24 @@ function setupNavigation() {
     const themePage = route === '#glavi' && bookThemes.find(theme => theme.key === context);
     const page = route === '#glavi' && ['kultura', 'tradicii'].includes(context) ? context
       : themeTitles.has(route.slice(1)) ? route.slice(1) : undefined;
-    const bookRoute = story ? bookPartHref(story.part)
-      : themePage ? '#glavi/' + context
-      : !page && (route === '#glavi' || ['#razgledai', '#vreme', '#reading'].includes(route)) ? '#glavi'
-      : !page ? '#nachalo' : null;
     const sameSection = page && !document.getElementById(page).hidden;
-    const bookWasOpen = !bookSection.hidden;
     showPage(page);
     if (!requestedRoute) {
       restorePosition(previousPosition ?? 0);
       return;
     }
 
-    const anchor = story?.anchor
-      ?? (context === 'spisak-2' ? 'book-late-chapters' : undefined);
-    const heading = bookRoute && book.show(bookRoute, moveFocus && bookWasOpen, {
-      anchor, last: lastLeaf, startClosed: bookRoute === '#nachalo' && !bookWasOpen
-    });
-
-    if (heading) {
-      const target = anchor && document.getElementById(anchor);
-      if (moveFocus && !keepBookFocus) {
-        const spread = heading.closest('.book-reading');
-        const focusTarget = target && spread?.contains(target) ? target : lastLeaf ? spread ?? heading : heading;
-        focusTarget.focus({preventScroll: true});
+    if (!page) {
+      if (story) timeline.showStory(story, moveFocus);
+      else if (themePage) timeline.showTheme(themePage);
+      else if (previousPosition !== undefined) restorePosition(previousPosition);
+      else if (!timeline.visit(route === '#nachalo' ? context : undefined, moveFocus)) {
+        const heading = $('#history-title');
+        if (moveFocus) heading.focus({preventScroll: true});
+        window.scrollTo(0, 0);
       }
-      if (bookRoute === '#nachalo' && !keepBookFocus) window.scrollTo(0, 0);
-      else focusAt($('#nachalo'), false);
-      if (moveFocus && !keepBookFocus && (story || themePage)) markDestination(target ?? heading);
-    } else if (page) {
+      timeline.updateActive();
+    } else {
       const section = document.getElementById(page);
       const natureHeading = page === 'priroda' ? natureHeadings.get(context) : undefined;
       const topics = villageTabs.get(page);
@@ -402,7 +371,7 @@ function setupNavigation() {
   }
   sync(false);
   setupSectionSwipe(sectionLinks);
-  window.addEventListener('popstate', () => sync(true, false, false, true));
+  window.addEventListener('popstate', () => sync(true, true));
   window.addEventListener('hashchange', () => {
     if (location.hash !== activeHash) sync(true);
   });
