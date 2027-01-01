@@ -470,18 +470,6 @@ function setupTodayCards() {
     }
   });
 
-  const filters = $('#today-season-filters');
-  const filterButtons = [...filters.querySelectorAll('button[data-season]')];
-  const events = [...document.querySelectorAll('#today-events > [data-season]')];
-  filters.hidden = false;
-  filters.addEventListener('click', event => {
-    const selected = event.target.closest('button[data-season]');
-    if (!selected) return;
-    const season = selected.dataset.season;
-    for (const button of filterButtons) button.setAttribute('aria-pressed', String(button === selected));
-    for (const item of events) item.hidden = season !== 'all' && !item.dataset.season.split(' ').includes(season);
-  });
-
   const fair = nextVillageFair();
   const fairTime = $('#next-village-fair');
   fairTime.dateTime = fair.toISOString().slice(0, 10);

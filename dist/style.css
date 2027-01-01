@@ -1420,8 +1420,8 @@ body:has([data-village-page]:not([hidden])) {
 .today-office-photo { border-radius: .36rem; }
 .today-office-photo img { height: clamp(7rem, 14vw, 10.5rem); object-position: center 35%; }
 .today-mayor { margin: .65rem 0; font-size: .9rem; }
-.today-actions, .today-filters { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .75rem; }
-.today-actions a, .today-filters button, .today-address button {
+.today-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .75rem; }
+.today-actions a, .today-address button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1437,12 +1437,12 @@ body:has([data-village-page]:not([hidden])) {
   text-decoration: none;
 }
 .today-actions a { flex: 1 1 auto; }
-.today-actions .today-primary-action, .today-filters button[aria-pressed="true"] {
+.today-actions .today-primary-action {
   border-color: var(--overview-accent);
   background: var(--overview-accent);
   color: #fffaf0;
 }
-.today-actions a:hover, .today-filters button:hover, .today-address button:hover { border-color: var(--overview-accent); text-decoration: underline; }
+.today-actions a:hover, .today-address button:hover { border-color: var(--overview-accent); text-decoration: underline; }
 .today-details, .today-events { display: grid; gap: .45rem; }
 .today-card details {
   min-width: 0;
