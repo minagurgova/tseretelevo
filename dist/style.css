@@ -540,7 +540,7 @@ body {
   background: #e8e9d8;
   border-color: #b7baa4;
 }
-.section-nav a:is([href="#kultura"], [href="#za-seloto"], [href="#nachalo"])[aria-current="location"] {
+.section-nav a:is([href="#kultura"], [href="#nachalo"])[aria-current="location"] {
   color: #554328;
   background: #f0e9d3;
   border-color: #c9bea3;
@@ -1060,7 +1060,7 @@ body {
   --village-card: #fbf8ee;
   --village-rule: #d7d0bc;
 }
-.section.village-articles.culture, .village-overview-opening {
+.section.village-articles.culture {
   --topic-accent: #5b492d;
   --topic-tab-fill: #f0e9d3;
   --topic-tab-border: #c9bea3;
@@ -1467,7 +1467,31 @@ body:has([data-village-page]:not([hidden])) {
   .book-opening h1 { font-size: 1.85rem; }
 }
 
-.section.village-overview { --overview-card: #fbf8ee; }
+body:has(#za-seloto:not([hidden])) {
+  --site-paper: #f1f1eb;
+  --site-line: #b7c5c8;
+  --overview-tint: #e4eaeb;
+  --overview-accent: #48616a;
+  --overview-ink: #2b3b40;
+}
+body:has(#za-seloto:not([hidden])) .site-header .brand { color: var(--overview-accent); }
+.section-nav a[href="#za-seloto"][aria-current="location"] {
+  color: var(--overview-ink);
+  background: var(--overview-tint);
+  border-color: var(--site-line);
+}
+.section.village-overview { --overview-card: #f8f8f3; color: var(--overview-ink); }
+.village-overview-opening {
+  --topic-accent: var(--overview-accent);
+  --topic-tab-fill: var(--overview-tint);
+  --topic-tab-border: var(--site-line);
+  --topic-tab-ink: var(--overview-ink);
+}
+.village-overview-opening .village-page-title,
+.village-overview :is(.village-places > h2, .place-featured-copy h3, .place-guide-card h3) { color: var(--overview-ink); }
+.village-overview-opening .village-intro { background: #d7e1e3; }
+.village-overview-opening .village-feature-copy { color: var(--overview-ink); }
+.village-overview .place-guide-card { border-top-color: var(--site-line); }
 .village-intro-text p { line-height: 1.5; }
 .village-intro-text p + p { margin-top: .55rem; }
 .village-intro-meta {
@@ -1480,13 +1504,13 @@ body:has([data-village-page]:not([hidden])) {
   border-top: 1px solid var(--line);
 }
 .overview-facts { display: flex; flex-wrap: wrap; gap: .7rem 1.15rem; margin: 0; }
-.overview-facts dt { color: var(--muted); font-size: .84rem; }
+.overview-facts dt { color: var(--overview-accent); font-size: .84rem; }
 .overview-facts dd { margin: 0; font-weight: 700; }
 .village-today-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--red);
+  color: var(--overview-accent);
   font-size: .9rem;
   text-underline-offset: .28em;
 }
@@ -1502,15 +1526,12 @@ body:has([data-village-page]:not([hidden])) {
   align-content: start;
   min-height: 44px;
   padding: .62rem clamp(.62rem, 1.5vw, .95rem);
-  border: 1px solid var(--collection-border, #c9bea3);
+  border: 1px solid var(--site-line);
   border-radius: .42rem;
-  background: var(--collection-fill, #f0e9d3);
-  color: var(--collection-ink, #554328);
+  background: var(--overview-tint);
+  color: var(--overview-ink);
   text-decoration: none;
 }
-.village-collections a[href="#nachalo"] { --collection-fill: #eee0d5; --collection-border: #cfb8a7; --collection-ink: #5b3730; }
-.village-collections a[href="#tradicii"] { --collection-fill: #eee0d5; --collection-border: #d6baae; --collection-ink: #713e34; }
-.village-collections a[href="#priroda"] { --collection-fill: #e8e9d8; --collection-border: #b7baa4; --collection-ink: #414831; }
 .village-collections a:hover, .village-collections a:focus-visible { border-color: currentColor; }
 .village-collections strong { font: 600 clamp(1.1rem, 2vw, 1.43rem)/1.23 var(--serif); }
 .village-collections a:hover strong, .village-collections a:focus-visible strong { text-decoration: underline; text-underline-offset: .25em; }
@@ -1520,7 +1541,7 @@ body:has([data-village-page]:not([hidden])) {
 }
 @media (max-width: 739px) {
   body:has(#za-seloto:not([hidden])) #main { width: 100%; }
-  .section.village-overview { margin-top: 0; background: #faf5eb; }
+  .section.village-overview { margin-top: 0; }
   .village-overview-opening {
     padding: var(--village-section-offset) var(--site-gutter) 0;
     background: var(--site-paper);
@@ -1538,11 +1559,11 @@ body:has([data-village-page]:not([hidden])) {
     gap: 0;
     padding: .65rem 0;
     border-radius: .35rem;
-    background: #f2e7d4;
+    background: var(--overview-tint);
   }
   .overview-facts > div { padding-inline: clamp(.35rem, 2.6vw, .75rem); }
-  .overview-facts > div + div { border-inline-start: 1px solid #dac9af; }
-  .overview-facts dt { color: var(--muted); font-size: .68rem; line-height: 1.2; }
+  .overview-facts > div + div { border-inline-start: 1px solid var(--site-line); }
+  .overview-facts dt { font-size: .68rem; line-height: 1.2; }
   .overview-facts dd { margin-top: .25rem; font-size: .82rem; overflow-wrap: anywhere; }
 
   .village-overview :is(.village-places, .village-today) { margin-inline: max(1rem, var(--site-gutter)); }
