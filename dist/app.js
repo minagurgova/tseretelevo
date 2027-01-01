@@ -396,6 +396,10 @@ function setupNavigation() {
     }
   }
 
+  // Open the overview at the top when the address still points to the places list.
+  if (location.hash === '#za-seloto/mesta') {
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
   sync(false);
   setupSectionSwipe(sectionLinks);
   window.addEventListener('popstate', () => sync(true, false, false, true));
