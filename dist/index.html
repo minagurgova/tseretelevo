@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Церетелево — история и места</title>
   <meta name="description" content="Историята, хората и местата на Церетелево.">
-  <link rel="stylesheet" href="style.css?v=20270101-celebration-groups">
+  <link rel="stylesheet" href="style.css?v=20270101-celebration-cards">
   <script defer src="content.js?v=20261231-village-fair"></script>
   <script defer src="editorial.js?v=20261228-village-photos"></script>
   <script defer src="book-story.js?v=20261230-village-places"></script>
   <script defer src="history.js?v=20261230-page-edges"></script>
-  <script defer src="app.js?v=20270101-village-today"></script>
+  <script defer src="app.js?v=20270101-celebration-cards"></script>
 </head>
 <body>
   <a class="skip" href="#main">Към съдържанието</a>
@@ -242,78 +242,82 @@
             </article>
             <article class="today-card">
               <h3>Празници</h3>
-              <section class="today-event-group" aria-labelledby="today-organized-heading">
-                <h4 id="today-organized-heading">Организирани събития</h4>
-                <div id="today-season-filters" class="today-filters" role="group" aria-label="Филтрирай събитията по сезон" hidden>
-                  <button type="button" data-season="all" aria-controls="today-events" aria-pressed="true">Всички</button>
-                  <button type="button" data-season="winter" aria-controls="today-events" aria-pressed="false">Зима</button>
-                  <button type="button" data-season="spring" aria-controls="today-events" aria-pressed="false">Пролет</button>
-                  <button type="button" data-season="summer" aria-controls="today-events" aria-pressed="false">Лято</button>
-                </div>
-                <div id="today-events" class="today-events">
-                  <details class="today-event" data-season="summer">
-                    <summary>
-                      <img src="assets/selski-sabor.webp" width="720" height="960" alt="" loading="lazy" decoding="async">
-                      <span class="today-event-heading">
-                        <span class="today-event-when">Първата събота на юни</span>
-                        <strong>Селският събор</strong>
-                        <span class="today-event-date" hidden>Следващ събор · <time id="next-village-fair"></time></span>
-                      </span>
-                    </summary>
-                    <div class="today-detail-body">
-                      <p>Кметството и читалището организират събора в центъра на селото.</p>
-                      <a class="text-link" href="#tradicii/sabor">За събора →</a>
-                    </div>
-                  </details>
-                  <details class="today-event" data-season="winter">
-                    <summary>
-                      <img src="assets/christmas-fair-table.webp" width="1600" height="725" alt="" loading="lazy" decoding="async">
-                      <span class="today-event-heading">
-                        <span class="today-event-when">Към края на декември</span>
-                        <strong>Коледен празник и базар</strong>
-                      </span>
-                    </summary>
-                    <div class="today-detail-body">
-                      <p>В читалището има представление за децата. На базара местни жители предлагат домашна храна и сувенири в подкрепа на селски инициативи.</p>
-                      <a class="text-link" href="#tradicii/koleden-bazar">За празника и базара →</a>
-                    </div>
-                  </details>
-                  <p class="today-events-note" data-season="winter">За Бабинден и Нова година читалището организира празнични програми.</p>
-                  <p class="today-events-note" data-season="spring">Читалището подготвя празнична програма и за 8 март.</p>
-                </div>
-              </section>
-              <section class="today-event-group" aria-labelledby="today-customs-heading">
-                <h4 id="today-customs-heading">Местни обичаи</h4>
-                <div class="today-events">
-                  <details class="today-event">
-                    <summary>
-                      <img src="assets/lazarki-group.webp" width="1536" height="1009" alt="" loading="lazy" decoding="async">
-                      <span class="today-event-heading">
-                        <span class="today-event-when">На Лазаровден</span>
-                        <strong>Лазаруване</strong>
-                      </span>
-                    </summary>
-                    <div class="today-detail-body">
-                      <p>Деца обхождат домовете и благославят стопаните за здраве и плодородие.</p>
-                      <a class="text-link" href="#tradicii/lazaruvane">За лазаруването →</a>
-                    </div>
-                  </details>
-                  <details class="today-event">
-                    <summary>
-                      <img src="assets/koledari-archive.webp" width="618" height="358" alt="" loading="lazy" decoding="async">
-                      <span class="today-event-heading">
-                        <span class="today-event-when">По Коледа</span>
-                        <strong>Коледуване</strong>
-                      </span>
-                    </summary>
-                    <div class="today-detail-body">
-                      <p>Коледарите обикалят домовете и благославят стопаните. Някога с част от даренията купували книги за читалнята.</p>
-                      <a class="text-link" href="#tradicii/koleda">За коледуването →</a>
-                    </div>
-                  </details>
-                </div>
-                <a class="text-link" href="#tradicii">Вижте местните традиции →</a>
-              </section>
+              <div id="today-season-filters" class="today-filters" role="group" aria-label="Филтрирай празниците по сезон" hidden>
+                <button type="button" data-season="all" aria-controls="today-events" aria-pressed="true">Всички</button>
+                <button type="button" data-season="winter" aria-controls="today-events" aria-pressed="false">Зима</button>
+                <button type="button" data-season="spring" aria-controls="today-events" aria-pressed="false">Пролет</button>
+                <button type="button" data-season="summer" aria-controls="today-events" aria-pressed="false">Лято</button>
+              </div>
+              <div id="today-events" class="today-events">
+                <details class="today-event" data-season="summer">
+                  <summary>
+                    <img src="assets/selski-sabor.webp" width="720" height="960" alt="" loading="lazy" decoding="async">
+                    <span class="today-event-heading">
+                      <span class="today-event-when">Първата събота на юни</span>
+                      <strong>Селският събор</strong>
+                      <span class="today-event-date" hidden>Следващ събор · <time id="next-village-fair"></time></span>
+                    </span>
+                  </summary>
+                  <div class="today-detail-body">
+                    <p>Кметството и читалището организират събора в центъра на селото.</p>
+                    <a class="text-link" href="#tradicii/sabor">За събора →</a>
+                  </div>
+                </details>
+                <details class="today-event" data-season="spring">
+                  <summary>
+                    <img src="assets/lazarki-group.webp" width="1536" height="1009" alt="" loading="lazy" decoding="async">
+                    <span class="today-event-heading">
+                      <span class="today-event-when">На Лазаровден</span>
+                      <strong>Лазаруване</strong>
+                    </span>
+                  </summary>
+                  <div class="today-detail-body">
+                    <p>Деца обхождат домовете и благославят стопаните за здраве и плодородие.</p>
+                    <a class="text-link" href="#tradicii/lazaruvane">За лазаруването →</a>
+                  </div>
+                </details>
+                <details class="today-event" data-season="winter">
+                  <summary>
+                    <img src="assets/christmas-fair-table.webp" width="1600" height="725" alt="" loading="lazy" decoding="async">
+                    <span class="today-event-heading">
+                      <span class="today-event-when">Към края на декември</span>
+                      <strong>Коледен празник и базар</strong>
+                    </span>
+                  </summary>
+                  <div class="today-detail-body">
+                    <p>В читалището има представление за децата. На базара местни жители предлагат домашна храна и сувенири в подкрепа на селски инициативи.</p>
+                    <a class="text-link" href="#tradicii/koleden-bazar">За празника и базара →</a>
+                  </div>
+                </details>
+                <details class="today-event" data-season="winter">
+                  <summary>
+                    <img src="assets/koledari-archive.webp" width="618" height="358" alt="" loading="lazy" decoding="async">
+                    <span class="today-event-heading">
+                      <span class="today-event-when">По Коледа</span>
+                      <strong>Коледуване</strong>
+                    </span>
+                  </summary>
+                  <div class="today-detail-body">
+                    <p>Коледарите обикалят домовете и благославят стопаните. Някога с част от даренията купували книги за читалнята.</p>
+                    <a class="text-link" href="#tradicii/koleda">За коледуването →</a>
+                  </div>
+                </details>
+                <article class="today-event-compact" data-season="winter">
+                  <h4>Бабинден</h4>
+                  <p>Читалището отбелязва Бабинден с празнична програма.</p>
+                </article>
+                <article class="today-event-compact" data-season="spring">
+                  <h4>8 март</h4>
+                  <p>Читалището подготвя празнична програма за Международния ден на жената.</p>
+                </article>
+                <article class="today-event-compact" data-season="winter spring">
+                  <h4>Сирни заговезни</h4>
+                  <p>Кукерското шествие е част от празника в Церетелево.</p>
+                  <a class="text-link" href="#tradicii/kukeri">За кукерските игри →</a>
+                </article>
+                <p class="today-events-note" data-season="winter">За Нова година читалището организира празнична програма.</p>
+              </div>
+              <a class="text-link" href="#tradicii">Вижте местните традиции →</a>
             </article>
           </div>
         </section>

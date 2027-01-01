@@ -479,7 +479,7 @@ function setupTodayCards() {
     if (!selected) return;
     const season = selected.dataset.season;
     for (const button of filterButtons) button.setAttribute('aria-pressed', String(button === selected));
-    for (const item of events) item.hidden = season !== 'all' && item.dataset.season !== season;
+    for (const item of events) item.hidden = season !== 'all' && !item.dataset.season.split(' ').includes(season);
   });
 
   const fair = nextVillageFair();
