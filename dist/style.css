@@ -1502,17 +1502,23 @@ body:has([data-village-page]:not([hidden])) {
 }
 .today-hours .today-hours-break { border: 1px dashed var(--site-line); background: transparent; }
 .today-hours-break span { font-size: .75em; font-weight: 500; }
-.today-event summary {
+.today-events {
+  --today-event-photo-width: clamp(4.5rem, 21vw, 7rem);
+  --today-event-photo-height: 5.75rem;
+}
+.today-event summary, .today-event-with-photo {
   display: grid;
-  grid-template-columns: clamp(4.5rem, 21vw, 7rem) minmax(0, 1fr) .8rem;
   align-items: center;
   gap: .6rem;
   padding-inline-end: .6rem;
+}
+.today-event summary {
+  grid-template-columns: var(--today-event-photo-width) minmax(0, 1fr) .8rem;
   border-radius: .35rem;
   overflow: hidden;
   color: var(--overview-accent);
 }
-.today-event summary img { height: 5.75rem; object-position: center 36%; }
+.today-event summary img { height: var(--today-event-photo-height); object-position: center 36%; }
 .today-event-heading { display: grid; gap: .18rem; padding-block: .35rem; }
 .today-event-heading strong { color: var(--overview-ink); font: 500 clamp(1rem, 3.2vw, 1.3rem)/1.2 var(--serif); }
 .today-event-when, .today-event-date, .today-events-note { font-size: .83rem; }
@@ -1523,13 +1529,25 @@ body:has([data-village-page]:not([hidden])) {
 .today-event-compact h4 { margin: 0 0 .16rem; font: 500 clamp(1rem, 3.2vw, 1.3rem)/1.2 var(--serif); }
 .today-event-compact p { margin: 0; color: var(--muted); font-size: .87rem; }
 .today-event-with-photo {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(3.75rem, 13vw, 5rem);
-  gap: .65rem;
-  align-items: start;
+  grid-template-columns: var(--today-event-photo-width) minmax(0, 1fr);
+  padding-block: 0;
+  padding-inline-start: 0;
 }
-.today-event-thumbnail { border-radius: .26rem; overflow: hidden; }
-.today-event-thumbnail img { height: auto; aspect-ratio: 1; object-position: center 35%; }
+.today-event-with-photo > div { padding-block: .35rem; }
+.today-event-thumbnail {
+  position: relative;
+  align-self: stretch;
+  min-height: var(--today-event-photo-height);
+  border-radius: .35rem 0 0 .35rem;
+  overflow: hidden;
+}
+.today-event-thumbnail:focus-visible { outline-offset: -3px; }
+.today-event-thumbnail img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-position: center 36%;
+}
 .today-events-note { margin: 0; color: var(--muted); }
 .today-sources { border-top: 1px solid var(--line); padding-top: .65rem; }
 .today-sources summary { color: var(--red); font-weight: 700; }
