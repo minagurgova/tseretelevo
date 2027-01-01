@@ -1416,7 +1416,9 @@ body:has([data-village-page]:not([hidden])) {
 .today-card { min-width: 0; padding: clamp(1rem, 2.25vw, 1.55rem); border: 1px solid var(--line); border-radius: .38rem; background: var(--overview-card); }
 .today-card h3 { margin-bottom: .75rem; font-size: clamp(1.45rem, 3vw, 1.9rem); }
 .today-card a, .today-sources a { color: var(--red); text-underline-offset: .16em; }
-.today-card > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .4rem; }
+.today-event-group > h4 { margin: 0 0 .5rem; font: 500 clamp(1.1rem, 3vw, 1.35rem)/1.2 var(--serif); }
+.today-event-group + .today-event-group { margin-top: 1.1rem; padding-top: .85rem; border-top: 1px solid var(--line); }
+.today-event-group > .text-link { margin-top: .35rem; }
 .today-office-photo { border-radius: .36rem; }
 .today-office-photo img { height: clamp(7rem, 14vw, 10.5rem); object-position: center 35%; }
 .today-mayor { margin: .65rem 0; font-size: .9rem; }
