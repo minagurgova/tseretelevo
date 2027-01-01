@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Церетелево — история и места</title>
   <meta name="description" content="Историята, хората и местата на Церетелево.">
-  <link rel="stylesheet" href="style.css?v=20270101-village-red-brown">
+  <link rel="stylesheet" href="style.css?v=20270101-village-today">
   <script defer src="content.js?v=20261231-village-fair"></script>
   <script defer src="editorial.js?v=20261228-village-photos"></script>
   <script defer src="book-story.js?v=20261230-village-places"></script>
   <script defer src="history.js?v=20261230-page-edges"></script>
-  <script defer src="app.js?v=20270101-home-entry"></script>
+  <script defer src="app.js?v=20270101-village-today"></script>
 </head>
 <body>
   <a class="skip" href="#main">Към съдържанието</a>
@@ -200,25 +200,99 @@
           <div class="today-grid">
             <article class="today-card">
               <h3>Кметство</h3>
-              <dl>
-                <div><dt>Кмет</dt><dd><strong class="reading-key">Върбина Иванова Тотева</strong></dd></div>
-                <div><dt>Адрес</dt><dd>ул. „6-та“ № 2, 4189 Церетелево</dd></div>
-                <div><dt>Работно време</dt><dd><strong class="reading-key">08:30–17:00 ч.</strong><br>Почивка 12:30–13:00 ч.</dd></div>
-                <div><dt>Телефони и електронна поща</dt><dd>
-                  <a href="tel:+35931832221">0318 32 221</a><br>
-                  <a href="tel:+359882918930">0882 918 930</a><br>
-                  <a href="mailto:ceretelevo_kmetstvo1@abv.bg">ceretelevo_kmetstvo1@abv.bg</a>
-                </dd></div>
-              </dl>
+              <button class="photo-button today-office-photo" type="button" data-photo="kmetstvo" data-caption="Кметството в Церетелево" aria-label="Увеличи снимката · Кметството в Церетелево">
+                <img src="assets/kmetstvo.webp" width="1600" height="1062" alt="Сградата на кметството в Церетелево" loading="lazy" decoding="async">
+              </button>
+              <p class="today-mayor">Кмет · <strong>Върбина Иванова Тотева</strong></p>
+              <div class="today-actions" role="group" aria-label="Връзка с кметството">
+                <a class="today-primary-action" href="tel:+35931832221">Обади се</a>
+                <a href="mailto:ceretelevo_kmetstvo1@abv.bg">Пиши имейл</a>
+                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=%D0%9A%D0%BC%D0%B5%D1%82%D1%81%D1%82%D0%B2%D0%BE+%D0%A6%D0%B5%D1%80%D0%B5%D1%82%D0%B5%D0%BB%D0%B5%D0%B2%D0%BE%2C+%D1%83%D0%BB.+6-%D1%82%D0%B0+2%2C+4189+%D0%A6%D0%B5%D1%80%D0%B5%D1%82%D0%B5%D0%BB%D0%B5%D0%B2%D0%BE" target="_blank" rel="noopener noreferrer">Упътване</a>
+              </div>
+              <div class="today-details">
+                <details open>
+                  <summary>Адрес и работно време</summary>
+                  <div class="today-detail-body">
+                    <div class="today-address">
+                      <span id="town-hall-address">ул. „6-та“ № 2, 4189 Церетелево</span>
+                      <button id="copy-town-hall-address" type="button" hidden>Копирай адреса</button>
+                    </div>
+                    <p id="town-hall-copy-status" role="status"></p>
+                    <ul class="today-hours" aria-label="Работно време">
+                      <li>08:30–12:30 ч.</li>
+                      <li class="today-hours-break"><span>Почивка</span>12:30–13:00 ч.</li>
+                      <li>13:00–17:00 ч.</li>
+                    </ul>
+                  </div>
+                </details>
+                <details>
+                  <summary>Телефони</summary>
+                  <div class="today-detail-body today-contact-links">
+                    <a href="tel:+35931832221">0318 32 221</a>
+                    <a href="tel:+359882918930">0882 918 930</a>
+                  </div>
+                </details>
+                <details>
+                  <summary>Електронна поща</summary>
+                  <div class="today-detail-body today-contact-links">
+                    <a href="mailto:ceretelevo_kmetstvo1@abv.bg">ceretelevo_kmetstvo1@abv.bg</a>
+                  </div>
+                </details>
+              </div>
             </article>
             <article class="today-card">
               <h3>Празници</h3>
-              <dl>
-                <div><dt>Селският събор</dt><dd>Съборът се провежда всяка година в <strong class="reading-key">първата събота на юни</strong>. Кметството и читалището го организират в центъра на селото.</dd></div>
-                <div><dt>Бабинден, 8 март и Нова година</dt><dd>Читалището организира празнични програми.</dd></div>
-                <div><dt>Лазаровден и Коледа</dt><dd>При тези празници деца обхождат домовете и благославят стопаните за здраве и плодородие.</dd></div>
-                <div><dt><a href="#tradicii/koleden-bazar">Коледен празник и базар</a></dt><dd>Към края на декември читалището подготвя представление за децата, а жители предлагат домашна храна и сувенири в подкрепа на местни инициативи.</dd></div>
-              </dl>
+              <div id="today-season-filters" class="today-filters" role="group" aria-label="Филтрирай празниците по сезон" hidden>
+                <button type="button" data-season="all" aria-controls="today-events" aria-pressed="true">Всички</button>
+                <button type="button" data-season="winter" aria-controls="today-events" aria-pressed="false">Зима</button>
+                <button type="button" data-season="spring" aria-controls="today-events" aria-pressed="false">Пролет</button>
+                <button type="button" data-season="summer" aria-controls="today-events" aria-pressed="false">Лято</button>
+              </div>
+              <div id="today-events" class="today-events">
+                <details class="today-event" data-season="summer">
+                  <summary>
+                    <img src="assets/selski-sabor.webp" width="720" height="960" alt="" loading="lazy" decoding="async">
+                    <span class="today-event-heading">
+                      <span class="today-event-when">Първата събота на юни</span>
+                      <strong>Селският събор</strong>
+                      <span class="today-event-date" hidden>Следващ събор · <time id="next-village-fair"></time></span>
+                    </span>
+                  </summary>
+                  <div class="today-detail-body">
+                    <p>Кметството и читалището организират събора в центъра на селото.</p>
+                    <a class="text-link" href="#tradicii/sabor">За събора →</a>
+                  </div>
+                </details>
+                <details class="today-event" data-season="winter">
+                  <summary>
+                    <img src="assets/christmas-fair-table.webp" width="1600" height="725" alt="" loading="lazy" decoding="async">
+                    <span class="today-event-heading">
+                      <span class="today-event-when">Към края на декември</span>
+                      <strong>Коледен празник и базар</strong>
+                    </span>
+                  </summary>
+                  <div class="today-detail-body">
+                    <p>В читалището има представление за децата. На базара местни жители предлагат домашна храна и сувенири в подкрепа на селски инициативи.</p>
+                    <p>При коледуването деца обхождат домовете и благославят стопаните за здраве и плодородие.</p>
+                    <a class="text-link" href="#tradicii/koleden-bazar">За празника и базара →</a>
+                  </div>
+                </details>
+                <details class="today-event" data-season="spring">
+                  <summary>
+                    <img src="assets/lazarki-group.webp" width="1536" height="1009" alt="" loading="lazy" decoding="async">
+                    <span class="today-event-heading">
+                      <span class="today-event-when">Пролет</span>
+                      <strong>Лазаровден</strong>
+                    </span>
+                  </summary>
+                  <div class="today-detail-body">
+                    <p>Деца обхождат домовете и благославят стопаните за здраве и плодородие. Читалището отбелязва обичая в празничната си програма.</p>
+                    <a class="text-link" href="#tradicii/lazaruvane">За лазаруването →</a>
+                  </div>
+                </details>
+                <p class="today-events-note" data-season="winter">За Бабинден и Нова година читалището организира празнични програми.</p>
+                <p class="today-events-note" data-season="spring">Читалището подготвя празнична програма и за 8 март.</p>
+              </div>
               <a href="#tradicii">Вижте местните традиции →</a>
             </article>
           </div>

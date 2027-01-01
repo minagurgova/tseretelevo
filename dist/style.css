@@ -1414,13 +1414,112 @@ body:has([data-village-page]:not([hidden])) {
 .today-heading .today-check { font-size: .88rem; }
 .today-grid { display: grid; gap: .75rem; margin-top: 1.2rem; }
 .today-card { min-width: 0; padding: clamp(1rem, 2.25vw, 1.55rem); border: 1px solid var(--line); border-radius: .38rem; background: var(--overview-card); }
-.today-card h3 { font-size: clamp(1.45rem, 3vw, 1.9rem); }
-.today-card dl { margin: .75rem 0 0; }
-.today-card dl > div + div { margin-top: .65rem; padding-top: .65rem; border-top: 1px solid var(--line); }
-.today-card dt { font-weight: 700; }
-.today-card dd { margin: .18rem 0 0; overflow-wrap: anywhere; }
+.today-card h3 { margin-bottom: .75rem; font-size: clamp(1.45rem, 3vw, 1.9rem); }
 .today-card a, .today-sources a { color: var(--red); text-underline-offset: .16em; }
 .today-card > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .4rem; }
+.today-office-photo { border-radius: .36rem; }
+.today-office-photo img { height: clamp(7rem, 14vw, 10.5rem); object-position: center 35%; }
+.today-mayor { margin: .65rem 0; font-size: .9rem; }
+.today-actions, .today-filters { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .75rem; }
+.today-actions a, .today-filters button, .today-address button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .35rem .7rem;
+  border: 1px solid var(--site-line);
+  border-radius: .3rem;
+  background: var(--overview-tint);
+  color: var(--overview-ink);
+  font-size: .86rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.today-actions a { flex: 1 1 auto; }
+.today-actions .today-primary-action, .today-filters button[aria-pressed="true"] {
+  border-color: var(--overview-accent);
+  background: var(--overview-accent);
+  color: #fffaf0;
+}
+.today-actions a:hover, .today-filters button:hover, .today-address button:hover { border-color: var(--overview-accent); text-decoration: underline; }
+.today-details, .today-events { display: grid; gap: .45rem; }
+.today-card details {
+  min-width: 0;
+  border: 1px solid var(--site-line);
+  border-radius: .36rem;
+  background: var(--site-paper);
+}
+.today-card summary { min-height: 44px; list-style: none; }
+.today-card summary::-webkit-details-marker { display: none; }
+.today-card summary::after {
+  content: '';
+  flex: none;
+  inline-size: .8rem;
+  block-size: .8rem;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+}
+.today-card details[open] > summary::after { background-size: 100% 1px, 0 0; }
+.today-card summary:hover strong, .today-details summary:hover { text-decoration: underline; text-underline-offset: .17em; }
+.today-card summary:focus-visible { outline-offset: -3px; }
+.today-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: .5rem .7rem;
+  color: var(--overview-accent);
+  font-weight: 700;
+}
+.today-detail-body { padding: .25rem .7rem .65rem; overflow-wrap: anywhere; }
+.today-detail-body p { margin: 0 0 .45rem; }
+.today-contact-links a { display: block; min-height: 44px; padding-block: .5rem; }
+.today-address { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .35rem; }
+.today-address button { min-height: 36px; }
+#town-hall-copy-status { margin: .2rem 0; color: var(--overview-accent); font-size: .83rem; }
+#town-hall-copy-status:empty { margin: 0; }
+.today-hours {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .25rem;
+  margin: .6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.today-hours li {
+  display: grid;
+  place-content: center;
+  min-height: 3rem;
+  padding: .25rem .12rem;
+  border: 1px solid transparent;
+  border-radius: .25rem;
+  background: var(--overview-tint);
+  font-size: clamp(.72rem, 2.5vw, .87rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+.today-hours .today-hours-break { border: 1px dashed var(--site-line); background: transparent; }
+.today-hours-break span { font-size: .75em; font-weight: 500; }
+.today-event summary {
+  display: grid;
+  grid-template-columns: clamp(4.5rem, 21vw, 7rem) minmax(0, 1fr) .8rem;
+  align-items: center;
+  gap: .6rem;
+  padding-inline-end: .6rem;
+  border-radius: .35rem;
+  overflow: hidden;
+  color: var(--overview-accent);
+}
+.today-event summary img { height: 5.75rem; object-position: center 36%; }
+.today-event-heading { display: grid; gap: .18rem; padding-block: .35rem; }
+.today-event-heading strong { color: var(--overview-ink); font: 500 clamp(1rem, 3.2vw, 1.3rem)/1.2 var(--serif); }
+.today-event-when, .today-event-date, .today-events-note { font-size: .83rem; }
+.today-event-date { font-weight: 700; }
+.today-event-date time { white-space: nowrap; }
+.today-event .today-detail-body { padding-top: .65rem; border-top: 1px solid var(--line); }
+.today-events-note { margin: 0; color: var(--muted); }
 .today-sources { border-top: 1px solid var(--line); padding-top: .65rem; }
 .today-sources summary { color: var(--red); font-weight: 700; }
 

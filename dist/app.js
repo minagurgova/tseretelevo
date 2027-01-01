@@ -434,6 +434,61 @@ function renderTopicPages() {
   }
 }
 
+function nextVillageFair() {
+  const localDate = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Sofia', year: 'numeric', month: 'numeric', day: 'numeric'
+  }).formatToParts(new Date());
+  const {year, month, day} = Object.fromEntries(localDate.map(({type, value}) => [type, Number(value)]));
+  const today = Date.UTC(year, month - 1, day);
+
+  function firstSaturdayOfJune(year) {
+    const june = new Date(Date.UTC(year, 5, 1));
+    june.setUTCDate(1 + (13 - june.getUTCDay()) % 7);
+    return june;
+  }
+
+  const thisYear = firstSaturdayOfJune(year);
+  return thisYear.getTime() < today ? firstSaturdayOfJune(year + 1) : thisYear;
+}
+
+function setupTodayCards() {
+  const address = $('#town-hall-address');
+  const copy = $('#copy-town-hall-address');
+  const status = $('#town-hall-copy-status');
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(address.textContent.trim());
+      status.textContent = 'Адресът е копиран.';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(address);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Адресът е маркиран за копиране.';
+    }
+  });
+
+  const filters = $('#today-season-filters');
+  const filterButtons = [...filters.querySelectorAll('button[data-season]')];
+  const events = [...document.querySelectorAll('#today-events > [data-season]')];
+  filters.hidden = false;
+  filters.addEventListener('click', event => {
+    const selected = event.target.closest('button[data-season]');
+    if (!selected) return;
+    const season = selected.dataset.season;
+    for (const button of filterButtons) button.setAttribute('aria-pressed', String(button === selected));
+    for (const item of events) item.hidden = season !== 'all' && item.dataset.season !== season;
+  });
+
+  const fair = nextVillageFair();
+  const fairTime = $('#next-village-fair');
+  fairTime.dateTime = fair.toISOString().slice(0, 10);
+  fairTime.textContent = new Intl.DateTimeFormat('bg-BG', {dateStyle: 'long', timeZone: 'UTC'}).format(fair);
+  fairTime.parentElement.hidden = false;
+}
+
 function setupLightbox() {
   const dialog = $('#lightbox');
   const image = $('#large-image');
@@ -551,5 +606,6 @@ function setupLightbox() {
 }
 
 renderTopicPages();
+setupTodayCards();
 setupNavigation();
 setupLightbox();
