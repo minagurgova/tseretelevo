@@ -1048,7 +1048,7 @@ body {
   .book-corner::after { transition: none; }
 }
 
-.section.village-articles {
+.section.village-articles, .village-overview-opening {
   container: village-articles / inline-size;
   max-width: none;
   margin-inline: auto;
@@ -1060,7 +1060,7 @@ body {
   --village-card: #fbf8ee;
   --village-rule: #d7d0bc;
 }
-.section.village-articles.culture {
+.section.village-articles.culture, .village-overview-opening {
   --topic-accent: #5b492d;
   --topic-tab-fill: #f0e9d3;
   --topic-tab-border: #c9bea3;
@@ -1097,7 +1097,7 @@ body {
 }
 .traditions .village-tabs { display: flex; flex-wrap: wrap; }
 .traditions .village-tabs [role="tab"] { flex: 1 1 auto; }
-.village-tabs [role="tab"] {
+.village-tabs > a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1116,9 +1116,10 @@ body {
   overflow-wrap: anywhere;
   user-select: none;
 }
-.village-tabs [role="tab"]:hover { border-color: var(--topic-accent); }
-.village-tabs [aria-selected="true"] { border-color: var(--topic-accent); background: var(--topic-accent); color: #fffaf0; }
-.village-tabs [role="tab"]:focus-visible { outline: 2px solid var(--topic-accent); outline-offset: 2px; }
+.village-tabs > a:hover { border-color: var(--topic-accent); }
+.village-tabs :is([aria-selected="true"], .village-overview-primary) { border-color: var(--topic-accent); background: var(--topic-accent); color: #fffaf0; }
+.village-tabs > a:focus-visible { outline: 2px solid var(--topic-accent); outline-offset: 2px; }
+.village-tabs.village-overview-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .topic-article-media { display: grid; align-content: start; gap: .7rem; }
 .topic-photo { min-width: 0; background: var(--village-card); border: 1px solid var(--village-rule); border-radius: .4rem; overflow: hidden; }
@@ -1223,16 +1224,16 @@ body:has([data-village-page]:not([hidden])) {
   font-size: clamp(2.7rem, 7vw, 5rem);
   line-height: .98;
 }
-.culture .village-section-intro .village-page-title { font-size: clamp(2.4rem, 6.1cqw, 4.35rem); }
+:is(.culture, .village-overview-opening) .village-section-intro .village-page-title { font-size: clamp(2.4rem, 6.1cqw, 4.35rem); }
 .traditions .village-section-intro .village-page-title { font-size: clamp(2.65rem, 7vw, 4.8rem); }
 .village-section-intro .village-page-title:focus { outline: none; }
 .village-section-dek { max-width: 60ch; margin: .55rem 0 0; line-height: 1.43; }
 @container village-articles (max-width: 550px) {
   .village-section-intro .village-page-title { font-size: clamp(2.65rem, 12vw, 4.65rem); }
-  .culture .village-section-intro .village-page-title { font-size: clamp(2.25rem, 9.5vw, 3.5rem); }
+  :is(.culture, .village-overview-opening) .village-section-intro .village-page-title { font-size: clamp(2.25rem, 9.5vw, 3.5rem); }
   .traditions .village-section-intro .village-page-title { font-size: clamp(2.5rem, 11vw, 4rem); }
   .village-tabs, .traditions .village-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
-  .village-tabs [role="tab"] { min-height: 46px; }
+  .village-tabs > a { min-height: 46px; }
   :is(.culture, .nature) .village-tabs [role="tab"]:first-child { grid-column: 1 / -1; }
 }
 .village-story-block > h3, .nature-document h3 {
@@ -1258,6 +1259,7 @@ body:has([data-village-page]:not([hidden])) {
 .village-feature > .topic-pullquote { aspect-ratio: 2 / 1; }
 .village-feature-photo .photo-button { width: 100%; height: 100%; }
 .village-feature-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 57%; }
+.village-overview-opening .village-feature-photo img { object-position: center 25%; }
 .village-feature-photo .photo-button:focus-visible { outline-offset: -5px; outline-color: #fffaf0; }
 #kultura-chitalishte-panel .village-feature-photo img { object-position: center 42%; }
 #tradicii-kukeri-panel .village-feature-photo img { object-position: center 44%; }
@@ -1465,87 +1467,9 @@ body:has([data-village-page]:not([hidden])) {
   .book-opening h1 { font-size: 1.85rem; }
 }
 
-.section.village-overview {
-  --exhibit-ivory: #fffaf0;
-  --exhibit-gold: #ecd5a9;
-  --exhibit-rule: #e2c89b55;
-  --overview-card: #fbf8ee;
-}
-.village-hero {
-  display: grid;
-  --hero-padding: clamp(1.05rem, 3.1vw, 2.35rem);
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  color: var(--exhibit-ivory);
-  background: #463629;
-  border-radius: .73rem;
-}
-.village-hero-image {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 0 auto;
-  width: 79%;
-  height: 100%;
-  object-position: 64% 30%;
-  filter: sepia(.15) saturate(.8) brightness(.82);
-  mask-image: linear-gradient(to right, transparent 4%, #0004 43%, #000 84%);
-  opacity: .82;
-  pointer-events: none;
-}
-.village-hero-content { min-width: 0; max-width: 41rem; padding: var(--hero-padding); }
-.village-hero h1 {
-  margin-bottom: clamp(.65rem, 1.5vw, 1.05rem);
-  font-size: clamp(2.65rem, 7.7vw, 4.7rem);
-  line-height: 1.02;
-  letter-spacing: -.035em;
-}
-.village-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .45rem .65rem;
-}
-.village-hero h1:focus { outline: none; }
-.village-hero-actions a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: .5rem clamp(.55rem, 1.45vw, 1rem);
-  border: 1px solid var(--exhibit-gold);
-  border-radius: .36rem;
-  text-align: center;
-  text-decoration: none;
-  font-size: clamp(.86rem, 1.55vw, .95rem);
-  font-weight: 700;
-}
-.village-hero-primary { color: #332219; background: var(--exhibit-gold); }
-.village-hero-primary:hover { background: #f3d9ac; }
-.village-hero-secondary { color: var(--exhibit-ivory); background: #1d151633; }
-.village-hero-secondary:hover { color: var(--exhibit-gold); background: #1d1516aa; }
-.village-hero-credit {
-  justify-self: end;
-  min-height: 44px;
-  margin: 0 var(--hero-padding) .65rem;
-  padding: .3rem .6rem;
-  border: 0;
-  color: var(--exhibit-ivory);
-  background: #211813a6;
-  font-size: .8rem;
-  cursor: zoom-in;
-}
-.village-hero-credit:hover { text-decoration: underline; text-underline-offset: .22em; }
-.village-hero :focus-visible { outline-color: #efcf97; }
-.village-hero .village-intro { margin-top: 1.1rem; color: #f1e7d6; }
-.village-hero .village-intro h2 {
-  margin-bottom: .4rem;
-  color: var(--exhibit-gold);
-  font-size: clamp(1.18rem, 2.3vw, 1.5rem);
-}
-.village-hero .village-intro .reading-key { color: #fff3df; }
-.village-intro-text { max-width: 62ch; }
-.village-intro-text p { margin-bottom: .55rem; }
-.village-intro-text p:last-child { margin-bottom: 0; }
+.section.village-overview { --overview-card: #fbf8ee; }
+.village-intro-text p { line-height: 1.5; }
+.village-intro-text p + p { margin-top: .55rem; }
 .village-intro-meta {
   display: flex;
   flex-wrap: wrap;
@@ -1553,16 +1477,16 @@ body:has([data-village-page]:not([hidden])) {
   gap: .15rem 1.05rem;
   margin-top: .9rem;
   padding-top: .65rem;
-  border-top: 1px solid var(--exhibit-rule);
+  border-top: 1px solid var(--line);
 }
 .overview-facts { display: flex; flex-wrap: wrap; gap: .7rem 1.15rem; margin: 0; }
-.overview-facts dt { color: #d3bda5; font-size: .84rem; }
+.overview-facts dt { color: var(--muted); font-size: .84rem; }
 .overview-facts dd { margin: 0; font-weight: 700; }
 .village-today-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: #f5d6a5;
+  color: var(--red);
   font-size: .9rem;
   text-underline-offset: .28em;
 }
@@ -1591,131 +1515,23 @@ body:has([data-village-page]:not([hidden])) {
 .village-collections strong { font: 600 clamp(1.1rem, 2vw, 1.43rem)/1.23 var(--serif); }
 .village-collections a:hover strong, .village-collections a:focus-visible strong { text-decoration: underline; text-underline-offset: .25em; }
 .village-collections span { max-width: 29ch; font-size: .85rem; line-height: 1.35; }
-.village-mobile-copy { display: none; }
-
 @media (min-width: 680px) {
   .village-collections { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-@media (min-width: 850px) {
-  .village-hero-credit { position: absolute; inset: auto .8rem .7rem auto; margin: 0; }
-}
 @media (max-width: 739px) {
-  html:has(#za-seloto:not([hidden])) { --site-header-height: 3.45rem; }
-  body:has(#za-seloto:not([hidden])) { --site-paper: #faf5eb; }
-  body:has(#za-seloto:not([hidden])) :is(.site-header, #main) { width: 100%; }
-  body:has(#za-seloto:not([hidden])) .site-header { padding: .3rem var(--site-gutter); }
-  body:has(#za-seloto:not([hidden])) .site-header .brand { display: none; }
-  body:has(#za-seloto:not([hidden])) .section-nav {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) repeat(4, minmax(0, 1fr));
-    gap: .16rem;
-    width: 100%;
-    margin-inline: auto;
+  body:has(#za-seloto:not([hidden])) #main { width: 100%; }
+  .section.village-overview { margin-top: 0; background: #faf5eb; }
+  .village-overview-opening {
+    padding: var(--village-section-offset) var(--site-gutter) 0;
+    background: var(--site-paper);
   }
-  body:has(#za-seloto:not([hidden])) .section-nav a {
-    padding-inline: .1rem;
-    font-size: .75rem;
-    line-height: 1.15;
-  }
-  body:has(#za-seloto:not([hidden])) .section-nav a[aria-current="location"] {
-    color: #763b33;
-    background: #eee0d3;
-    border-color: transparent;
-  }
-
-  .section.village-overview { margin-top: 0; }
-  .village-overview .village-hero {
-    --hero-padding: max(1rem, var(--site-gutter));
-    --exhibit-gold: #ebcca0;
-    color: var(--ink);
-    background: transparent;
-    border-radius: 0;
-  }
-  .village-hero-content { max-width: none; padding: 0; }
-  .village-hero-cover {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    align-content: end;
-    min-height: clamp(20rem, 93vw, 25rem);
-    padding: var(--hero-padding);
-    background: #463629;
-    color: var(--exhibit-ivory);
-  }
-  .village-hero-image {
-    z-index: -2;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-position: 54% 37%;
-    mask-image: none;
-    filter: none;
-    opacity: 1;
-  }
-  .village-hero-cover::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background: linear-gradient(180deg, #21191110 23%, #21191125 40%, #211911b5 70%, #211911f2 100%);
-  }
-  .village-mobile-copy { display: block; }
-  .village-hero h1 { margin-bottom: .75rem; font-size: clamp(2.42rem, 11vw, 3.45rem); }
-  .village-hero-actions {
-    display: grid;
-    grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
-    gap: .5rem;
-    max-width: 29rem;
-  }
-  .village-hero-actions a {
-    justify-content: space-between;
-    gap: .25rem;
-    padding: .45rem clamp(.42rem, 2.4vw, .75rem);
-    font-size: clamp(.72rem, 3.1vw, .82rem);
-    line-height: 1.25;
-    text-align: left;
-  }
-  .village-hero-actions a span { flex: 0 0 auto; font-size: .95rem; }
-  .village-hero-actions .village-hero-secondary { background: #473629; border-color: #9c8064; }
-  .village-hero-credit {
-    position: absolute;
-    top: .55rem;
-    right: var(--hero-padding);
-    display: grid;
-    place-items: center;
-    width: 44px;
-    margin: 0;
-    padding: 0;
-    border-radius: .35rem;
-    background: #21181380;
-  }
-  .village-hero-credit-label { display: none; }
-  .village-hero-credit::before {
-    content: '';
-    width: 11px;
-    height: 11px;
-    margin: -4px 4px 0 0;
-    border: 1.5px solid currentColor;
-    border-radius: 50%;
-  }
-  .village-hero-credit::after {
-    content: '';
-    position: absolute;
-    top: 26px;
-    left: 24px;
-    width: 7px;
-    height: 1.5px;
-    border-radius: 1px;
-    background: currentColor;
-    transform: rotate(45deg);
-  }
-  .village-hero .village-intro { margin: 0; padding: 1.15rem var(--hero-padding) 0; color: var(--ink); }
-  .village-hero .village-intro h2 { margin-bottom: .42rem; color: var(--ink); font-size: 1.62rem; }
-  .village-intro-text { color: var(--muted); font-size: .88rem; line-height: 1.5; }
-  .village-hero .village-intro .reading-key { color: var(--ink); }
   .village-overview :is(.village-collections, .village-places-title-location) { display: none; }
-  .village-intro-meta { display: block; margin-top: .9rem; padding: 0; border: 0; }
-  .village-today-link { color: var(--red); }
+  .village-intro-meta {
+    display: block;
+    margin-inline: max(1rem, var(--site-gutter));
+    padding: 0;
+    border: 0;
+  }
   .overview-facts {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1796,7 +1612,7 @@ html:has(#lightbox[open]) { overflow: hidden; }
     from { opacity: 0; transform: translateY(9px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .section-nav a, .village-tabs a, .village-collections a, .village-hero-actions a, .period-links a {
+  .section-nav a, .village-tabs a, .village-collections a, .period-links a {
     transition: color .16s ease, background-color .16s ease, border-color .16s ease;
   }
   .photo-button img { transition: scale .26s ease-out; }

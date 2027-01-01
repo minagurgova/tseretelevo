@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Церетелево — история и места</title>
   <meta name="description" content="Историята, хората и местата на Церетелево.">
-  <link rel="stylesheet" href="style.css?v=20270101-village-photos">
+  <link rel="stylesheet" href="style.css?v=20270101-village-opening">
   <script defer src="content.js?v=20261231-village-fair"></script>
   <script defer src="editorial.js?v=20261228-village-photos"></script>
   <script defer src="book-story.js?v=20261230-village-places"></script>
@@ -74,34 +74,38 @@
         </div>
       </section>
       <section id="za-seloto" class="section village-overview" data-village-page aria-labelledby="village-overview-title">
-        <header class="village-hero">
-          <div class="village-hero-content">
-            <div class="village-hero-cover">
-              <img class="village-hero-image" src="assets/kmetstvo.webp" width="1600" height="1062" alt="" fetchpriority="high" decoding="async">
-              <h1 id="village-overview-title" tabindex="-1">Церетелево</h1>
-              <div class="village-hero-actions">
-                <a class="village-hero-primary" href="#nachalo">Прочетете историята<span class="village-mobile-copy" aria-hidden="true">→</span></a>
-                <a class="village-hero-secondary" href="#za-seloto/mesta">Какво да видите<span class="village-mobile-copy" aria-hidden="true">↓</span></a>
-              </div>
-            </div>
-            <section class="village-intro" aria-labelledby="za-seloto-pregled">
+        <div class="village-overview-opening">
+          <header class="village-section-intro">
+            <h1 id="village-overview-title" class="village-page-title" tabindex="-1">Церетелево</h1>
+          </header>
+          <nav class="village-tabs village-overview-actions" aria-label="История и места">
+            <a class="village-overview-primary" href="#nachalo">Прочетете историята</a>
+            <a href="#za-seloto/mesta">Какво да видите</a>
+          </nav>
+          <section class="village-feature village-intro" aria-labelledby="za-seloto-pregled">
+            <figure class="village-feature-photo">
+              <button class="photo-button" type="button" data-photo="kmetstvo" data-caption="Кметството в Церетелево" aria-label="Увеличи снимката · Кметството в Церетелево">
+                <img src="assets/kmetstvo.webp" width="1600" height="1062" alt="Сградата на кметството в Церетелево" fetchpriority="high" decoding="async">
+              </button>
+              <figcaption>Кметството в Церетелево</figcaption>
+            </figure>
+            <div class="village-feature-copy">
               <h2 id="za-seloto-pregled" tabindex="-1">За селото</h2>
               <div class="village-intro-text">
                 <p>Церетелево се намира в <strong class="reading-key">Тракийската низина</strong>, на около 28 км северно от Пловдив. Река Пясъчник минава покрай западния му край, а днешното име на селото е в чест на княз Алексей Церетелев.</p>
                 <p>В центъра, около <strong class="reading-key">парка на стария мегдан</strong>, са читалището, кметството и местните паметници. Храмът „Свети Димитрий“ пази икони от първата църква в селото.</p>
               </div>
-              <div class="village-intro-meta">
-                <dl class="overview-facts">
-                  <div><dt>Община</dt><dd>Съединение</dd></div>
-                  <div><dt>Област</dt><dd>Пловдив</dd></div>
-                  <div><dt>Пощенски код</dt><dd>4189</dd></div>
-                </dl>
-                <a class="village-today-link" href="#za-seloto/dnes">Контакти и празници</a>
-              </div>
-            </section>
-          </div>
-          <button type="button" class="village-hero-credit" data-photo="kmetstvo" data-caption="Кметството в Церетелево" aria-label="Увеличи снимката · Кметството в Церетелево"><span class="village-hero-credit-label">Кметството в Церетелево</span></button>
-        </header>
+            </div>
+          </section>
+        </div>
+        <div class="village-intro-meta">
+          <dl class="overview-facts">
+            <div><dt>Община</dt><dd>Съединение</dd></div>
+            <div><dt>Област</dt><dd>Пловдив</dd></div>
+            <div><dt>Пощенски код</dt><dd>4189</dd></div>
+          </dl>
+          <a class="village-today-link" href="#za-seloto/dnes">Контакти и празници</a>
+        </div>
         <nav class="village-collections" aria-label="Разгледайте Церетелево">
           <a href="#nachalo"><strong>История</strong><span>От Думанлий до 1988 г.</span></a>
           <a href="#kultura"><strong>Култура</strong><span>Читалището, училището и храмът</span></a>
