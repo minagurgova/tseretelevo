@@ -2235,7 +2235,13 @@ html:has(#history-detail[open]) { overflow: hidden; }
 
 @media (max-width: 740px) {
   .history-layout { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
-  .history-index { position: static; max-height: none; padding: .25rem .4rem; }
+  .history-index {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    overscroll-behavior: auto;
+    padding: .25rem .4rem;
+  }
   .history-index-toggle {
     display: flex;
     justify-content: space-between;
@@ -2251,7 +2257,12 @@ html:has(#history-detail[open]) { overflow: hidden; }
   }
   .history-index-toggle[aria-expanded="false"] + ol { display: none; }
   .history-index-toggle[aria-expanded="true"] span { rotate: 180deg; }
-  .history-index ol { padding-bottom: .25rem; }
+  .history-index ol {
+    max-height: min(50svh, 22rem);
+    overflow-y: auto;
+    touch-action: pan-y pinch-zoom;
+    padding-bottom: .25rem;
+  }
   .history-index a { min-height: 44px; }
   .history-card-with-photo { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
   .history-card-summary { font-size: .93rem; }
